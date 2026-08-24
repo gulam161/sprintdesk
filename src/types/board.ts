@@ -61,13 +61,6 @@ export interface MockData {
   notifications: AppNotification[];
 }
 
-/** Kanban column definition */
-export interface KanbanColumn {
-  id: TaskStatus;
-  title: string;
-  tasks: Task[];
-}
-
 /** Data for creating a new task */
 export interface CreateTaskPayload {
   title: string;

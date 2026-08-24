@@ -1,5 +1,5 @@
-import { NavLink } from 'react-router-dom';
-import { cn } from '@/utils/cn';
+import { NavLink } from "react-router-dom";
+import { cn } from "@/utils/cn";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -14,10 +14,15 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   {
-    label: 'Dashboard',
-    to: '/dashboard',
+    label: "Dashboard",
+    to: "/dashboard",
     icon: ({ className }) => (
-      <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg
+        className={className}
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -28,10 +33,15 @@ const navItems: NavItem[] = [
     ),
   },
   {
-    label: 'Sprint Board',
-    to: '/board',
+    label: "Sprint Board",
+    to: "/board",
     icon: ({ className }) => (
-      <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg
+        className={className}
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -42,10 +52,15 @@ const navItems: NavItem[] = [
     ),
   },
   {
-    label: 'Analytics',
-    to: '/analytics',
+    label: "Analytics",
+    to: "/analytics",
     icon: ({ className }) => (
-      <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg
+        className={className}
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -73,10 +88,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       <aside
         aria-label="Main Navigation"
         className={cn(
-          'fixed lg:sticky top-0 left-0 z-50 h-screen w-64 flex flex-col',
-          'bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800',
-          'transition-transform duration-200 ease-in-out lg:translate-x-0',
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+          "fixed lg:sticky top-0 left-0 z-50 h-screen w-64 flex flex-col",
+          "bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800",
+          "transition-transform duration-200 ease-in-out lg:translate-x-0",
+          isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         {/* Brand header */}
@@ -101,8 +116,18 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             aria-label="Close navigation sidebar"
             className="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
         </div>
@@ -119,10 +144,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               onClick={onClose}
               className={({ isActive }) =>
                 cn(
-                  'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150',
+                  "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150",
                   isActive
-                    ? 'bg-primary-50 text-primary-700 dark:bg-primary-950/50 dark:text-primary-300 font-semibold shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/60'
+                    ? "bg-primary-50 text-primary-700 dark:bg-primary-950/50 dark:text-primary-300 font-semibold shadow-xs"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/60",
                 )
               }
             >
@@ -130,8 +155,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                 <>
                   <item.icon
                     className={cn(
-                      'w-5 h-5 transition-colors',
-                      isActive ? 'text-primary-600 dark:text-primary-400' : 'text-slate-400 group-hover:text-slate-600 dark:text-slate-500'
+                      "w-5 h-5 transition-colors",
+                      isActive
+                        ? "text-primary-600 dark:text-primary-400"
+                        : "text-slate-400 group-hover:text-slate-600 dark:text-slate-500",
                     )}
                   />
                   <span>{item.label}</span>
@@ -145,7 +172,9 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         <div className="p-4 border-t border-slate-200 dark:border-slate-800">
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/50">
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">Active Sprint 3</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">
+                Active Sprint 3
+              </span>
               <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                 Live
               </span>

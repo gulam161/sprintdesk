@@ -1,3 +1,5 @@
+import type { TaskStatus } from '@/types/common';
+
 /** API base URLs */
 export const API_BASE_URL = 'https://dummyjson.com';
 export const JSON_PLACEHOLDER_URL = 'https://jsonplaceholder.typicode.com';
@@ -29,8 +31,6 @@ export const PRIORITY_COLORS = {
   high: { bg: 'bg-red-100 dark:bg-red-900/30', text: 'text-red-700 dark:text-red-300', dot: 'bg-red-500' },
 } as const;
 
-import type { TaskStatus } from '@/types/common';
-
 /** Column status colors */
 export const STATUS_COLORS: Record<TaskStatus, string> = {
   'backlog': 'bg-slate-400',
@@ -41,3 +41,4 @@ export const STATUS_COLORS: Record<TaskStatus, string> = {
 
 /** Number of tasks to fetch from mock data */
 export const INITIAL_TASK_LIMIT = 30;
+

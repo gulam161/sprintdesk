@@ -1,13 +1,13 @@
-import { useState, type FormEvent } from 'react';
-import { useAuth } from '../hooks/use-auth';
-import { Input } from '@/components/ui/Input';
-import { Button } from '@/components/ui/Button';
+import { useState, type FormEvent } from "react";
+import { useAuth } from "../hooks/use-auth";
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 
 export function LoginForm() {
   const { login, isLoggingIn, loginError } = useAuth();
 
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [validationErrors, setValidationErrors] = useState<{
     username?: string;
@@ -18,10 +18,10 @@ export function LoginForm() {
     const errors: { username?: string; password?: string } = {};
 
     if (!username.trim()) {
-      errors.username = 'Username is required';
+      errors.username = "Username is required";
     }
     if (!password) {
-      errors.password = 'Password is required';
+      errors.password = "Password is required";
     }
 
     setValidationErrors(errors);
@@ -38,12 +38,6 @@ export function LoginForm() {
     });
   };
 
-  const fillDemoCredentials = () => {
-    setUsername('emilys');
-    setPassword('emilyspass');
-    setValidationErrors({});
-  };
-
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {loginError && (
@@ -51,8 +45,18 @@ export function LoginForm() {
           role="alert"
           className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-xs text-red-600 dark:text-red-400 font-medium flex items-start gap-2.5 animate-slide-in-up"
         >
-          <svg className="w-4 h-4 text-red-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg
+            className="w-4 h-4 text-red-500 shrink-0 mt-0.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
           <span>{loginError}</span>
         </div>
@@ -76,7 +80,12 @@ export function LoginForm() {
         disabled={isLoggingIn}
         required
         leftIcon={
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -91,7 +100,7 @@ export function LoginForm() {
       <Input
         id="password"
         label="Password"
-        type={showPassword ? 'text' : 'password'}
+        type={showPassword ? "text" : "password"}
         placeholder="••••••••"
         autoComplete="current-password"
         value={password}
@@ -105,7 +114,12 @@ export function LoginForm() {
         disabled={isLoggingIn}
         required
         leftIcon={
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -118,11 +132,16 @@ export function LoginForm() {
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-label={showPassword ? "Hide password" : "Show password"}
             className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors p-1"
           >
             {showPassword ? (
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -131,7 +150,12 @@ export function LoginForm() {
                 />
               </svg>
             ) : (
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -161,17 +185,6 @@ export function LoginForm() {
       >
         Sign In
       </Button>
-
-      {/* Demo Credentials Quick Fill */}
-      <div className="pt-2">
-        <button
-          type="button"
-          onClick={fillDemoCredentials}
-          className="w-full text-center text-xs text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium py-1.5 px-3 rounded-lg bg-primary-50 dark:bg-primary-950/40 hover:bg-primary-100 dark:hover:bg-primary-950/70 border border-primary-100 dark:border-primary-900/50 transition-colors"
-        >
-          Quick fill demo credentials (<code>emilys</code> / <code>emilyspass</code>)
-        </button>
-      </div>
     </form>
   );
 }

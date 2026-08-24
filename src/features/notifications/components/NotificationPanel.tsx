@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { NotificationItem } from './NotificationItem';
-import { Button } from '@/components/ui/Button';
-import type { AppNotification } from '@/types/board';
-import { cn } from '@/utils/cn';
+import { useEffect, useRef } from "react";
+import { NotificationItem } from "./NotificationItem";
+import { Button } from "@/components/ui/Button";
+import type { AppNotification } from "@/types/board";
+import { cn } from "@/utils/cn";
 
 interface NotificationPanelProps {
   isOpen: boolean;
@@ -46,17 +46,17 @@ export function NotificationPanel({
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         onClose();
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
 
@@ -68,8 +68,8 @@ export function NotificationPanel({
       role="region"
       aria-label="Notifications Panel"
       className={cn(
-        'absolute right-0 top-full mt-2 z-50 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden',
-        'animate-scale-in flex flex-col max-h-[85vh]'
+        "absolute max-[440px]:right-[-88px] right-0 top-full mt-2 z-50 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden",
+        "animate-scale-in flex flex-col max-h-[85vh]",
       )}
     >
       {/* Header */}
@@ -112,8 +112,18 @@ export function NotificationPanel({
         {notifications.length === 0 ? (
           <div className="py-12 px-4 text-center">
             <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-2">
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                />
               </svg>
             </div>
             <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
